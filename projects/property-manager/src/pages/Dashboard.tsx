@@ -58,7 +58,7 @@ export default function Dashboard() {
       a.push({ type: 'info', message: `${p.address} is currently vacant` });
     });
     return a;
-  }, [activeTenants, overduePayments, maintenance, properties, tenantMap, propertyMap]);
+  }, [activeTenants, overduePayments, maintenance, properties, tenantMap, propertyMap, now]);
 
   // Mini calendar
   const calendarDays = useMemo(() => {
