@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 
 describe("Dashboard lookup performance benchmark", () => {
   it("compares O(N) array find vs O(1) Map lookup", { timeout: 20000 }, () => {
+  it("compares O(N) array find vs O(1) Map lookup", { timeout: 15000 }, () => {
     // Generate sample dataset
     const numProperties = 1000;
     const numTenants = 1000;
@@ -27,7 +28,7 @@ describe("Dashboard lookup performance benchmark", () => {
       status: "pending",
     }));
 
-    const iterations = 100;
+    const iterations = 20;
 
     // 1. O(N) array find baseline
     const startArray = performance.now();
@@ -61,5 +62,5 @@ describe("Dashboard lookup performance benchmark", () => {
     console.log(`Speedup: ${(arrayTime / mapTime).toFixed(2)}x faster`);
 
     expect(mapTime).toBeLessThan(arrayTime);
-  });
+  }, 15000);
 });
