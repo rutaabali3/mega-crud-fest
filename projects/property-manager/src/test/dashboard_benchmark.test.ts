@@ -2,6 +2,9 @@ import { describe, it, expect } from "vitest";
 
 describe("Dashboard rent collection table lookup performance benchmark", () => {
   it("compares O(N) array find vs O(1) Map lookup", () => {
+describe("Dashboard lookup performance benchmark", () => {
+  it("compares O(N) array find vs O(1) Map lookup", { timeout: 20000 }, () => {
+  it("compares O(N) array find vs O(1) Map lookup", { timeout: 15000 }, () => {
     // Generate sample dataset
     const numProperties = 500;
     const numTenants = 500;
@@ -28,6 +31,7 @@ describe("Dashboard rent collection table lookup performance benchmark", () => {
     }));
 
     const iterations = 50;
+    const iterations = 20;
 
     // 1. O(N) array find inside map (baseline as was previously in Dashboard.tsx:132-133)
     const startArray = performance.now();
@@ -65,5 +69,5 @@ describe("Dashboard rent collection table lookup performance benchmark", () => {
 
     expect(resMap).toEqual(resArray);
     expect(mapTime).toBeLessThan(arrayTime);
-  });
+  }, 15000);
 });

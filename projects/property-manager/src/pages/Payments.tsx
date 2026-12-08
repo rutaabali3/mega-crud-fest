@@ -17,6 +17,9 @@ const emptyForm = { propertyId: '', tenantId: '', type: 'rent', amount: 0, dueDa
 
 export default function Payments() {
   const { properties, tenants, payments, addPayment, updatePayment, deletePayment, markPaid } = useApp();
+
+  const propertyMap = useMemo(() => new Map(properties.map(p => [p.id, p])), [properties]);
+  const tenantMap = useMemo(() => new Map(tenants.map(t => [t.id, t])), [tenants]);
   const [searchParams] = useSearchParams();
   const now = new Date();
   const [selectedYear, setSelectedYear] = useState(now.getFullYear());
@@ -137,7 +140,7 @@ export default function Payments() {
         <div>
           <label className="text-sm font-medium">Tenant *</label>
           <Select value={form.tenantId} onValueChange={v => {
-            const tenant = tenants.find(t => t.id === v);
+            const tenant = tenantMap.get(v);
             setForm({ ...form, tenantId: v, amount: form.type === 'rent' && tenant ? tenant.monthlyRent : form.amount });
           }}>
             <SelectTrigger><SelectValue placeholder="Select tenant" /></SelectTrigger>
@@ -148,7 +151,7 @@ export default function Payments() {
           <div>
             <label className="text-sm font-medium">Type *</label>
             <Select value={form.type} onValueChange={v => {
-              const tenant = tenants.find(t => t.id === form.tenantId);
+              const tenant = tenantMap.get(form.tenantId);
               setForm({ ...form, type: v, amount: v === 'rent' && tenant ? tenant.monthlyRent : form.amount });
             }}>
               <SelectTrigger><SelectValue /></SelectTrigger>
