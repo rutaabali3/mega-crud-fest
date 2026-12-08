@@ -18,8 +18,8 @@ export function StarRating({ rating, onRate, size = "md", readonly = false }: St
   return (
     <div
       className="flex gap-0.5"
-      role={readonly ? "img" : "radiogroup"}
-      aria-label={readonly ? `Rating: ${rating} out of 10 stars` : "Rating"}
+      role={readonly ? "img" : undefined}
+      aria-label={readonly ? `${rating} of 10 stars` : undefined}
     >
       {Array.from({ length: 10 }, (_, i) => {
         const value = i + 1;
@@ -29,11 +29,10 @@ export function StarRating({ rating, onRate, size = "md", readonly = false }: St
             key={i}
             type="button"
             disabled={readonly}
-            role={readonly ? undefined : "radio"}
-            aria-checked={readonly ? undefined : value === rating}
-            aria-label={`Rate ${value} out of 10 stars`}
+            aria-label={readonly ? `${value} of 10 stars` : `Rate ${value} out of 10 stars`}
+            aria-pressed={!readonly ? value === rating : undefined}
             className={cn(
-              "transition-all duration-150 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
+              "transition-all duration-150 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1",
               readonly ? "cursor-default" : "cursor-pointer hover:scale-110"
             )}
             onClick={() => onRate?.(value)}
