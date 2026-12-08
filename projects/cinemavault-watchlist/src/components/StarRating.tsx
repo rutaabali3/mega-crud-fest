@@ -40,6 +40,7 @@ export function StarRating({ rating, onRate, size = "md", readonly = false }: St
             onMouseLeave={() => !readonly && setHover(0)}
           >
             <Star
+              aria-hidden="true"
               className={cn(
                 iconSize,
                 "transition-colors",
