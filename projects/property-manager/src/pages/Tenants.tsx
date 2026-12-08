@@ -186,6 +186,7 @@ export default function Tenants() {
 
       <ConfirmDialog
         isOpen={!!archivingTenant}
+        message={`This will end the tenancy for ${archivingTenant?.name} at ${propertyMap.get(archivingTenant?.propertyId)?.address}.`}
         message={`This will end the tenancy for ${archivingTenant?.name} at ${propertyMap.get(archivingTenant?.propertyId || '')?.address}.`}
         confirmLabel="Archive Tenancy"
         onConfirm={() => { if (archivingTenant) { archiveTenant(archivingTenant.id, depositChecked); setArchivingTenant(null); } }}

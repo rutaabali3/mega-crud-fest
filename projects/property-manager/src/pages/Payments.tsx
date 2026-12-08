@@ -32,6 +32,9 @@ export default function Payments() {
   const [confirmPaid, setConfirmPaid] = useState<Payment | null>(null);
   const [form, setForm] = useState(emptyForm);
 
+  const tenantMap = useMemo(() => new Map(tenants.map(t => [t.id, t])), [tenants]);
+  const propertyMap = useMemo(() => new Map(properties.map(p => [p.id, p])), [properties]);
+
   // Auto-update overdue
   useEffect(() => {
     const today = new Date().toISOString().slice(0, 10);
