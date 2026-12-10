@@ -141,13 +141,13 @@ export function Metronome({ settings, onUpdateSettings }: Props) {
 
         {/* Controls */}
         <div className="flex items-center justify-center gap-3">
-          <button onClick={() => setBpm(b => Math.max(20, b - 1))} aria-label="Decrease tempo" className="w-8 h-8 rounded-lg bg-muted text-foreground flex items-center justify-center hover:bg-primary/20 transition-colors">
+          <button onClick={() => setBpm(b => Math.max(20, b - 1))} aria-label="Decrease BPM" className="w-8 h-8 rounded-lg bg-muted text-foreground flex items-center justify-center hover:bg-primary/20 transition-colors">
             <Minus size={14} />
           </button>
-          <button onClick={playing ? stop : start} aria-label={playing ? 'Stop metronome' : 'Start metronome'} className={`w-14 h-14 rounded-full flex items-center justify-center text-primary-foreground shadow-lg transition-all ${playing ? 'bg-destructive hover:bg-destructive/90' : 'bg-primary hover:bg-primary/90'}`}>
+          <button onClick={playing ? stop : start} aria-label={playing ? "Stop metronome" : "Start metronome"} className={`w-14 h-14 rounded-full flex items-center justify-center text-primary-foreground shadow-lg transition-all ${playing ? 'bg-destructive hover:bg-destructive/90' : 'bg-primary hover:bg-primary/90'}`}>
             {playing ? <Square size={20} /> : <Play size={20} className="ml-0.5" />}
           </button>
-          <button onClick={() => setBpm(b => Math.min(300, b + 1))} aria-label="Increase tempo" className="w-8 h-8 rounded-lg bg-muted text-foreground flex items-center justify-center hover:bg-primary/20 transition-colors">
+          <button onClick={() => setBpm(b => Math.min(300, b + 1))} aria-label="Increase BPM" className="w-8 h-8 rounded-lg bg-muted text-foreground flex items-center justify-center hover:bg-primary/20 transition-colors">
             <Plus size={14} />
           </button>
         </div>
