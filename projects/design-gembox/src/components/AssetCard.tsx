@@ -27,6 +27,7 @@ function ColorCard({ asset, onEdit, onDelete }: { asset: Asset; onEdit: () => vo
             onClick={() => copyText(hex, hex)}
             aria-label={`Copy color ${hex}`}
             title={`Copy ${hex}`}
+            aria-label={`Copy color ${hex}`}
           >
             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/swatch:opacity-100 group-focus-visible/swatch:opacity-100 transition-opacity bg-black/20">
               <Copy className="h-4 w-4 text-white drop-shadow" />
