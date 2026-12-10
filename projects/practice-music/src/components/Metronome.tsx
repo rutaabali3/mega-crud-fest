@@ -160,14 +160,14 @@ export function Metronome({ settings, onUpdateSettings }: Props) {
         {/* Presets */}
         <div className="flex gap-1 flex-wrap justify-center">
           {PRESETS.map(p => (
-            <button key={p} onClick={() => setBpm(p)} className={`text-[10px] px-2 py-1 rounded-md transition-colors ${bpm === p ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:text-foreground'}`}>{p}</button>
+            <button key={p} onClick={() => setBpm(p)} aria-label={`Set BPM to ${p}`} aria-pressed={bpm === p} className={`text-[10px] px-2 py-1 rounded-md transition-colors ${bpm === p ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:text-foreground'}`}>{p}</button>
           ))}
         </div>
 
         {/* Time signature */}
         <div className="flex gap-1 justify-center">
           {TIME_SIGS.map(ts => (
-            <button key={ts.label} onClick={() => setBeats(ts.beats)} className={`text-xs px-2 py-1 rounded-md transition-colors ${beats === ts.beats ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:text-foreground'}`}>{ts.label}</button>
+            <button key={ts.label} onClick={() => setBeats(ts.beats)} aria-label={`Set time signature to ${ts.label}`} aria-pressed={beats === ts.beats} className={`text-xs px-2 py-1 rounded-md transition-colors ${beats === ts.beats ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:text-foreground'}`}>{ts.label}</button>
           ))}
         </div>
 
