@@ -21,6 +21,7 @@ const emptySchedule = { petId: '', foodType: '', amount: 0, unit: 'g' as 'g' | '
 
 export default function FeedingPage() {
   const { pets, feedingSchedules, setFeedingSchedules, feedingLogs, setFeedingLogs } = usePetCare();
+  const petMap = useMemo(() => new Map(pets.map(p => [p.id, p])), [pets]);
   const activePets = pets.filter(p => !p.archived);
   const petMap = useMemo(() => new Map(pets.map(p => [p.id, p])), [pets]);
   const [tab, setTab] = useState('schedules');

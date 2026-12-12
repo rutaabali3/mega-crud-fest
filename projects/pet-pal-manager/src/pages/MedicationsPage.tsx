@@ -32,6 +32,7 @@ const emptyMed = { petId: '', name: '', dosage: '', frequency: 'once_daily' as M
 
 export default function MedicationsPage() {
   const { pets, medications, setMedications } = usePetCare();
+  const petMap = useMemo(() => new Map(pets.map(p => [p.id, p])), [pets]);
   const activePets = pets.filter(p => !p.archived);
   const petMap = useMemo(() => new Map(pets.map(p => [p.id, p])), [pets]);
   const [showForm, setShowForm] = useState(false);
