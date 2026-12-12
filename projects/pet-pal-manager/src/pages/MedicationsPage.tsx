@@ -40,6 +40,8 @@ export default function MedicationsPage() {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
 
+  const petMap = useMemo(() => new Map(pets.map(p => [p.id, p])), [pets]);
+
   const activeMeds = medications.filter(m => isMedActive(m));
   const pastMeds = medications.filter(m => !isMedActive(m));
 
